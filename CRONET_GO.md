@@ -50,3 +50,16 @@ together so constraints, certificates, and advertised IDs refer to one snapshot.
 Chromium 154's default `TLSTrustAnchorIDs` and `NonMtcTrustAnchorIDs` policies
 apply. MTC verification remains disabled by default; its separate signer data
 uses the Chromium 154-compatible schema.
+
+## Selective socket backports (2026-11-26)
+
+The fork selectively incorporates SagerNet socket fixes `be1be963`, `7c64cae2`,
+`d10b2128`, and `467414d8`: connected UDP EOF handling on BSD, synchronization
+of Windows port-reuse metrics, and bounded TCP/async UDP dial workers with
+abandoned-socket cleanup. Async QUIC session creation uses the worker path too.
+The fork's explicit network-handle checks remain in both TCP and UDP paths.
+
+Chrome Root Store v45, root-derived trust-anchor IDs, the existing SPKI
+blocklist, Browser REALITY, explicit ALPN/H3 and Android standalone ECH policy
+remain the integration baseline. The blocklist already includes the eight
+eMudhra entries from upstream `728f5e7f`.
